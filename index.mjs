@@ -1,4 +1,5 @@
 import { DateTime } from "luxon";
+import { obterDataFechamentoDiario, segundosAteProximoFechamento } from "./fechamento-diario.mjs";
 
 // Definindo o fuso horário para America/Sao_Paulo
 process.env.TZ = 'America/Sao_Paulo';
@@ -67,8 +68,20 @@ export const handler = (event, context) => {
     
     console.log(`diferenca em dias (usando função) entre ${dataInicio.toISO()} e ${dataFinal.toISO()}: ${diferencaEmDias(new Date(), date)} dias`);
 
+    const horaFechamento = 18; // 18:30
+    const minutoFechamento = 30;
+    
+    const proximoFechamento = obterDataFechamentoDiario(horaFechamento, minutoFechamento);
+    
+    const segundosRestantes = segundosAteProximoFechamento(horaFechamento, minutoFechamento);
+    
     return {
         statusCode: 200,
-        body: JSON.stringify({ message: 'Hello World' }),
+        body: JSON.stringify({
+            agora: new Date().toString(),
+            proximoFechamento: proximoFechamento.toString(),
+            proximoFechamentoISO: proximoFechamento.toISOString(),
+            segundosAteProximoFechamento: segundosRestantes
+        })
     };
 }

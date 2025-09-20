@@ -1,4 +1,6 @@
 import { handler } from "./index.mjs";
 
 
-handler({}, {});
+const result = handler({}, {});
+
+console.log('result', result);

@@ -77,11 +77,13 @@ describe('Fechamento Diário', () => {
 
         test('deve retornar segundos para fechamento do próximo dia quando já passou do horário', () => {
             jest.useFakeTimers();
+            // 23:00 UTC = 20:00 horário de São Paulo (já passou das 18:30)
             jest.setSystemTime(new Date('2024-12-19T23:00:00.000Z'));
             
             const segundos = segundosAteProximoFechamento(18, 30);
             
-            expect(segundos).toBe(70200); // 19h30min até 18h30 do próximo dia
+            // De 20:00 até 18:30 do próximo dia = 22h30min = 81000 segundos
+            expect(segundos).toBe(81000);
             
             jest.useRealTimers();
         });
